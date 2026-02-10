@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD Videojuegos + XML</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>CRUD de Videojuegos</h1>
+      <p>Alta · Edición · Borrado · Búsqueda · Exportar/Importar XML</p>
+    </header>
+
+    <section class="grid">
+      <!-- FORM -->
+      <section class="card">
+        <h2>Formulario</h2>
+
+        <form id="gameForm" autocomplete="off">
+          <input type="hidden" id="gameId" />
+
+          <div class="row">
+            <label for="title">Título</label>
+            <input id="title" type="text" placeholder="Ej: The Witcher 3" required />
+          </div>
+
+          <div class="row">
+            <label for="platform">Plataforma</label>
+            <input id="platform" type="text" placeholder="Ej: PC, PS5, Switch..." required />
+          </div>
+
+          <div class="row">
+            <label for="genre">Género</label>
+            <input id="genre" type="text" placeholder="Ej: RPG, Acción, Aventura..." required />
+          </div>
+
+          <div class="row">
+            <label for="year">Año</label>
+            <input id="year" type="number" min="1970" max="2100" placeholder="Ej: 2015" required />
+          </div>
+
+          <div class="row">
+            <label for="rating">Nota (0-10)</label>
+            <input id="rating" type="number" min="0" max="10" step="0.1" placeholder="Ej: 9.5" required />
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="btnSave">Guardar</button>
+            <button type="button" class="secondary" id="btnClear">Limpiar</button>
+          </div>
+        </form>
+
+        <hr />
+
+        <!-- XML -->
+        <div class="xml-actions">
+          <button type="button" class="secondary" id="btnExportXml">Exportar XML</button>
+
+          <label class="file-btn">
+            Importar XML
+            <input type="file" id="fileImportXml" accept=".xml,application/xml,text/xml" hidden />
+          </label>
+        </div>
+
+        <small class="hint">
+          Importación: si el XML trae IDs duplicados, se generan IDs nuevos para evitar conflictos.
+        </small>
+      </section>
+
+      <!-- LIST -->
+      <section class="card">
+        <div class="list-head">
+          <h2>Listado</h2>
+
+          <div class="search">
+            <input id="search" type="search" placeholder="Buscar por título / plataforma / género..." />
+            <select id="sort">
+              <option value="updatedDesc">Orden: últimos cambios</option>
+              <option value="titleAsc">Título (A-Z)</option>
+              <option value="yearDesc">Año (desc)</option>
+              <option value="ratingDesc">Nota (desc)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span id="count"></span>
+          <button type="button" class="danger ghost" id="btnDeleteAll">Borrar todo</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Plataforma</th>
+                <th>Género</th>
+                <th>Año</th>
+                <th>Nota</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="empty" class="empty">
+          No hay videojuegos todavía. Añade el primero 👾
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>Guardado en localStorage · Export/Import XML</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

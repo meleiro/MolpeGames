@@ -1,0 +1,21 @@
+<videojuegos>
+  <videojuego id="g_demo_1">
+    <titulo>Hollow Knight</titulo>
+    <plataforma>PC</plataforma>
+    <genero>Metroidvania</genero>
+    <anio>2017</anio>
+    <nota>9.2</nota>
+    <createdAt>2026-02-10T08:00:00.000Z</createdAt>
+    <updatedAt>2026-02-10T08:00:00.000Z</updatedAt>
+  </videojuego>
+
+  <videojuego id="g_demo_2">
+    <titulo>Celeste</titulo>
+    <plataforma>Switch</plataforma>
+    <genero>Plataformas</genero>
+    <anio>2018</anio>
+    <nota>9.0</nota>
+    <createdAt>2026-02-10T08:00:00.000Z</createdAt>
+    <updatedAt>2026-02-10T08:00:00.000Z</updatedAt>
+  </videojuego>
+</videojuegos>
